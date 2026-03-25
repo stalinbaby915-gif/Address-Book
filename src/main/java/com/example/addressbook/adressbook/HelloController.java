@@ -21,6 +21,12 @@ public class HelloController {
     private Button nextButton;
 
     @FXML
+    protected void onCancelButtonClick() {
+        Stage stage = (Stage) nextButton.getScene().getWindow();
+        stage.close();
+    }
+
+    @FXML
     public void initialize() {
         termsAndConditions.setText("""
 Lorem ipsum dolor sit amet, consectetur adipiscing elit,
@@ -43,10 +49,6 @@ Elementum nibh tellus molestie nunc non blandit massa.""");
     protected void onAgreeCheckBoxClick() {
         boolean accepted = agreeCheckBox.isSelected();
         nextButton.setDisable(!accepted);}
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to the Address Book Application!");
-    }
     @FXML
     protected void onNextButtonClick() throws IOException {
         Stage stage = (Stage) nextButton.getScene().getWindow();
